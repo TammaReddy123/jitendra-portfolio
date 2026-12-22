@@ -7,6 +7,7 @@ import {
   FileText, Cpu, LockKeyhole, ChevronRight, Sparkles
 } from "lucide-react";
 import "./styles.css";
+import SentinelAI from "./SentinelAI";
 
 /*
   CONTENT CHECKLIST
@@ -123,7 +124,7 @@ function SectionHeading({ eyebrow, title, text }) {
 }
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav = [["About","about"],["Focus","focus"],["Projects","projects"],["Research","research"],["Skills","skills"],["Experience","experience"],["Contact","contact"]];
+  const nav = [["About","about"],["Focus","focus"],["Projects","projects"],["SentinelAI","sentinelai"],["Research","research"],["Skills","skills"],["Experience","experience"],["Contact","contact"]];
   const closeMenu = () => setMenuOpen(false);
   return <div className="app-shell">
     <style>{`
@@ -226,8 +227,13 @@ function App() {
       <section className="section-wrap section-block" id="projects">
         <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects with a purpose." text="A growing collection of practical experiments and engineering work. Each project should show the problem, the approach, the evidence and what I learned."/>
         <div className="project-list">{projects.map(p=><article className="project-card" key={p.number}><div className="project-number">{p.number}</div><div className="project-content"><div className="project-meta"><span>{p.type}</span><span className="status">{p.status}</span></div><h3>{p.name}</h3><p className="project-description">{p.description}</p><div className="project-detail-grid"><div><span className="mini-label">DESIGN / KEY ELEMENTS</span><ul>{p.highlights.map(h=><li key={h}>{h}</li>)}</ul></div><div><span className="mini-label">TECHNOLOGY AREAS</span><div className="tech-tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div></div></div><p className="project-note"><Sparkles size={14}/>{p.note}</p><a className="text-link project-live-link" href={p.url} target="_blank" rel="noreferrer">View live project <ExternalLink size={15}/></a></div><a className="project-arrow" href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.name}`}><ArrowUpRight size={22}/></a></article>)}</div>
+    
       </section>
 
+      {/* SentinelAI is a standalone section with id="sentinelai" inside SentinelAI.jsx */}
+      <SentinelAI />
+
+      {/* Research Papers section */}
       <section className="section-wrap section-block" id="research">
         <div className="research-showcase">
           <div className="research-showcase-inner">
@@ -242,6 +248,7 @@ function App() {
                   <div className="research-number"><strong>{paper.number}</strong><span>PAPER {paper.number}</span></div>
                   <span className="research-status">● {paper.status}</span>
                 </div>
+                
                 <p className="research-category">{paper.area}</p>
                 <h3>{paper.title}</h3>
                 <div className="research-card-rule"/>
